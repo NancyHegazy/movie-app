@@ -1,0 +1,28 @@
+<div class="container py-4">
+  <h3>Search results for "{{ query }}"</h3>
+
+  <div class="row g-4 mt-3">
+    <ng-container *ngIf="movies$ | async as movies">
+      <!-- ✅ لو في نتايج -->
+      <ng-container *ngIf="movies.length > 0; else noResults">
+        <div class="col-6 col-md-4 col-lg-2" *ngFor="let movie of movies">
+          <div class="movie-card">
+            <a [routerLink]="['/movies', movie.id]">
+              <img
+                [src]="imageBaseUrl + movie.poster_path"
+                class="img-fluid"
+                [alt]="movie.title"
+              />
+            </a>
+            <div class="mt-2">{{ movie.title }}</div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <!-- ✅ رسالة لما مفيش أفلام -->
+    <ng-template #noResults>
+      <div class="no-results">Not Found 😕</div>
+    </ng-template>
+  </div>
+</div>

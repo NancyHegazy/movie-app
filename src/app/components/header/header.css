@@ -1,0 +1,71 @@
+.navbar-custom {
+  background-color: #f8d364;
+  height: 60px;
+}
+
+/* Force header to remain LTR regardless of document direction */
+.navbar-custom,
+.navbar-custom * {
+  direction: ltr !important;
+}
+
+/* Keep the brand/logo on the left and controls on the right */
+.navbar-custom .navbar-brand {
+  order: 0;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+}
+.navbar-custom .d-flex {
+  order: 1;
+  margin-left: auto;
+}
+
+/* Ensure text inside header can still align as needed but layout won't flip */
+.navbar-custom .brand-title {
+  text-align: left;
+}
+.navbar-custom .auth-actions,
+.navbar-custom .dropdown {
+  text-align: right;
+}
+
+.highlight {
+  background-color: rgb(196, 183, 2);
+  border: 1px rgb(186, 147, 18) solid;
+  border-radius: 5px;
+  transition: all 0.3s linear;
+  animation: up 3s linear infinite;
+  --bs-badge-padding-x: 0.65em;
+  --bs-badge-padding-y: 0.35em;
+  --bs-badge-font-size: 0.75em;
+  --bs-badge-font-weight: 700;
+  --bs-badge-color: #fff;
+  --bs-badge-border-radius: var(--bs-border-radius);
+  display: inline-block;
+  padding: var(--bs-badge-padding-y) var(--bs-badge-padding-x);
+  font-size: var(--bs-badge-font-size);
+  font-weight: var(--bs-badge-font-weight);
+  line-height: 1;
+  color: var(--bs-badge-color);
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--bs-badge-border-radius);
+}
+
+@keyframes up {
+  0% {
+    transform: translateY(-2px);
+    background-color: rgb(196, 183, 2);
+  }
+  50% {
+    transform: translateY(2px);
+    background-color:  rgb(239, 234, 175);
+  }
+
+  100% {
+    transform: translateY(-2px);
+    background-color: rgb(196, 183, 2);
+  }
+}
